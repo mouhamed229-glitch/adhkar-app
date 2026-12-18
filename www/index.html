@@ -672,6 +672,55 @@ body{
   background: var(--green2);
   border-color: var(--green3);
   color: var(--green);
+}/* MODE FOCUS */
+.focus-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--r-full);
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  color: var(--ink2);
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background .2s, transform .15s, color .2s, border-color .2s;
+  touch-action: manipulation;
+  margin-right: 8px;
+}
+.focus-btn:active { transform: scale(.92); }
+body.focus-active { overflow: hidden; }
+body.focus-active .card:not(.is-focused) { display: none !important; }
+body.focus-active .hero,
+body.focus-active .tabs,
+body.focus-active .global-progress,
+body.focus-active .listen-all-row,
+body.focus-active .footer,
+body.focus-active .bottom-nav { display: none !important; }
+body.focus-active .card.is-focused {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  overflow-y: auto;
+  background: var(--bg);
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  max-width: none;
+  display: flex;
+  flex-direction: column;
+  animation: none;
+}
+body.focus-active .card.is-focused::before { display: none; }
+body.focus-active .card.is-focused .card-footer-actions {
+  margin-top: auto;
+  padding-bottom: var(--safe-b);
+}
+body.focus-active .card.is-focused .focus-btn {
+  background: var(--ink2);
+  color: var(--bg);
 }
 /* ── Date Hijri dans le hero ── */
 .hero-hijri {
@@ -2555,11 +2604,69 @@ function setupCounter(card, cardId, total) {
 
 // Zone de tap unique : toute la carte, sauf le bouton 🔊 (dans son propre
 // pied de carte) qui gère son propre clic.
-function attachCardTapZone(card) {
-  card.addEventListener('click', e => {
-    if (e.target.closest('.card-footer-actions')) return; // laisse le bouton audio gérer son clic
-    if (typeof card._tapCounterFn === 'function') card._tapCounterFn();
+function toggleFocusMode(card) {
+  if (!card) return;
+  var wasFocused = card.classList.contains('is-focused');
+  document.querySelectorAll('.card.is-focused').forEach(function(c) {
+    c.classList.remove('is-focused');
+    var b = c.querySelector('.focus-btn');
+    if (b) b.innerHTML = '&#x26F6;';
+    var fx = c.querySelector('.focus-exit-float');
+    if (fx) fx.remove();
   });
+  if (wasFocused) {
+    card.classList.remove('is-focused');
+    document.body.classList.remove('focus-active');
+    return;
+  }
+  card.classList.add('is-focused');
+  document.body.classList.add('focus-active');
+  var btn = card.querySelector('.focus-btn');
+  if (btn) {
+    btn.innerHTML = '&#x2715;';
+  } else {
+    var exitBtn = document.createElement('button');
+    exitBtn.className = 'focus-btn focus-exit-float';
+    exitBtn.setAttribute('aria-label', 'Quitter le mode focus');
+    exitBtn.innerHTML = '&#x2715;';
+    exitBtn.style.position = 'fixed';
+    exitBtn.style.top = '12px';
+    exitBtn.style.right = '12px';
+    exitBtn.style.zIndex = '10001';
+    exitBtn.onclick = function(e) { e.stopPropagation(); toggleFocusMode(card); };
+    card.appendChild(exitBtn);
+  }
+  card.scrollTop = 0;
+}
+function attachCardTapZone(card) {
+  let pressTimer = null;
+  let isLongPress = false;
+  card.addEventListener('pointerdown', e => {
+    isLongPress = false;
+    if (e.target.closest('.card-footer-actions, .focus-btn')) return;
+    pressTimer = setTimeout(() => {
+      isLongPress = true;
+      toggleFocusMode(card);
+      vibrateDone();
+    }, 600);
+  });
+  const cancelPress = () => {
+    if (pressTimer) clearTimeout(pressTimer);
+    pressTimer = null;
+  };
+  card.addEventListener('pointerup', e => {
+    cancelPress();
+    if (isLongPress) {
+      e.preventDefault();
+      e.stopPropagation();
+    } else {
+      if (e.target.closest('.card-footer-actions, .focus-btn')) return;
+      if (typeof card._tapCounterFn === 'function') card._tapCounterFn();
+    }
+  });
+  card.addEventListener('pointerleave', cancelPress);
+  card.addEventListener('pointercancel', cancelPress);
+  card.addEventListener('contextmenu', e => e.preventDefault());
 }
 
 function enhanceCards() {
@@ -2598,7 +2705,16 @@ function enhanceCards() {
         e.stopPropagation();
         copyDhikrText(dhikrEl.textContent.trim(), copyBtn);
       };
-      footer.appendChild(copyBtn);
+      footer.appendChild(copyBtn);      // Bouton Focus (plein ecran)
+      const focusBtn = document.createElement('button');
+      focusBtn.className = 'focus-btn';
+      focusBtn.setAttribute('aria-label', 'Mode Focus (plein ecran)');
+      focusBtn.innerHTML = '&#x26F6;';
+      focusBtn.onclick = e => {
+        e.stopPropagation();
+        toggleFocusMode(card);
+      };
+      footer.appendChild(focusBtn);
       // Bouton Écouter
       const btn = document.createElement('button');
       btn.className = 'audio-btn';
