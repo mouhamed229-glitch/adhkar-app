@@ -2416,13 +2416,16 @@ function pickSessionMessage(mode) {
 }
 
 function celebrateSessionComplete(mode) {
-  if (typeof updateStreak === 'function') updateStreak(); // Incremente le compteur de jours consecutifs
+
   vibrate(SESSION_DONE_VIBRATION);
   const msgEl = document.getElementById('celebrationMessage');
   const titleEl = document.getElementById('celebrationTitle');
   if (titleEl) titleEl.textContent = mode === 'matin' ? 'Adhkar du matin terminés' : 'Adhkar du soir terminés';
   if (msgEl) msgEl.textContent = pickSessionMessage(mode);
   openModal('modalCelebration');
+  if (typeof updateStreak === 'function') {
+    try { updateStreak(); } catch(e) { console.warn('Streak error', e); }
+  }
 }
 
 let progressCounts = loadProgress();
@@ -2613,6 +2616,7 @@ function setupCounter(card, cardId, total) {
 function toggleFocusMode(card) {
   if (!card) return;
   var wasFocused = card.classList.contains('is-focused');
+  if (!wasFocused) { window._focusSavedScrollY = window.scrollY; }
   document.querySelectorAll('.card.is-focused').forEach(function(c) {
     c.classList.remove('is-focused');
     var b = c.querySelector('.focus-btn');
@@ -2623,6 +2627,7 @@ function toggleFocusMode(card) {
   if (wasFocused) {
     card.classList.remove('is-focused');
     document.body.classList.remove('focus-active');
+    requestAnimationFrame(function() { window.scrollTo(0, window._focusSavedScrollY || 0); });
     return;
   }
   card.classList.add('is-focused');
@@ -2745,12 +2750,16 @@ renderFallbackToggle();
 // COMPTEUR DE SERIE (STREAK)
 function getTodayStr() {
   const d = new Date();
-  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const m = d.getMonth() + 1;
+  const day = d.getDate();
+  return d.getFullYear() + '-' + (m < 10 ? '0' + m : m) + '-' + (day < 10 ? '0' + day : day);
 }
 function getYesterdayStr() {
   const d = new Date();
   d.setDate(d.getDate() - 1);
-  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const m = d.getMonth() + 1;
+  const day = d.getDate();
+  return d.getFullYear() + '-' + (m < 10 ? '0' + m : m) + '-' + (day < 10 ? '0' + day : day);
 }
 let currentStreak = parseInt(localStorage.getItem('adhkar-streak') || '0', 10);
 let lastStreakDate = localStorage.getItem('adhkar-streak-date') || '';
