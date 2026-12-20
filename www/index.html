@@ -894,6 +894,11 @@ body.focus-active .card.is-focused .focus-btn {
   <p class="hero-sub">من كتاب «حصن المسلم» — سعيد بن علي القحطاني</p>
   <p class="hero-sub2">D'après « La Citadelle du Musulman » — Cheikh Sa'id al-Qahtani</p>
   <p class="hero-hijri" id="hijriDate" dir="ltr"></p>
+  <div id="streakBadge" style="display:none; margin-top: 12px; align-items: center; gap: 6px; background: linear-gradient(135deg, #FF9800, #FF5722); color: #fff; padding: 6px 14px; border-radius: 20px; font-family: var(--ui-font); font-weight: 700; font-size: 0.85rem; box-shadow: 0 4px 10px rgba(255, 87, 34, 0.3);">
+    <span>&#x1F525;</span>
+    <span id="streakCount">0</span>
+    <span id="streakLabel">jour</span>
+  </div>
   <div class="hero-line"></div>
   <button id="installBtn" onclick="installApp()">⬇ Installer l'application</button>
   <button id="bellBtn" onclick="openModal('modalNotif')" aria-label="Réglages des rappels quotidiens" style="
@@ -2411,12 +2416,16 @@ function pickSessionMessage(mode) {
 }
 
 function celebrateSessionComplete(mode) {
+
   vibrate(SESSION_DONE_VIBRATION);
   const msgEl = document.getElementById('celebrationMessage');
   const titleEl = document.getElementById('celebrationTitle');
   if (titleEl) titleEl.textContent = mode === 'matin' ? 'Adhkar du matin terminés' : 'Adhkar du soir terminés';
   if (msgEl) msgEl.textContent = pickSessionMessage(mode);
-  openModal('modalCelebration');
+  setTimeout(function() { openModal('modalCelebration'); }, 350);
+  if (typeof updateStreak === 'function') {
+    try { updateStreak(); } catch(e) { console.warn('Streak error', e); }
+  }
 }
 
 let progressCounts = loadProgress();
@@ -2607,6 +2616,7 @@ function setupCounter(card, cardId, total) {
 function toggleFocusMode(card) {
   if (!card) return;
   var wasFocused = card.classList.contains('is-focused');
+  if (!wasFocused) { window._focusSavedScrollY = window.scrollY; }
   document.querySelectorAll('.card.is-focused').forEach(function(c) {
     c.classList.remove('is-focused');
     var b = c.querySelector('.focus-btn');
@@ -2617,6 +2627,7 @@ function toggleFocusMode(card) {
   if (wasFocused) {
     card.classList.remove('is-focused');
     document.body.classList.remove('focus-active');
+    requestAnimationFrame(function() { window.scrollTo(0, window._focusSavedScrollY || 0); });
     return;
   }
   card.classList.add('is-focused');
@@ -2736,6 +2747,55 @@ renderSpeedChips();
 renderFallbackToggle();
 
 // ── NOTIFICATIONS QUOTIDIENNES (rappels adhkar) ────────────────────────────
+// COMPTEUR DE SERIE (STREAK)
+function getTodayStr() {
+  const d = new Date();
+  const m = d.getMonth() + 1;
+  const day = d.getDate();
+  return d.getFullYear() + '-' + (m < 10 ? '0' + m : m) + '-' + (day < 10 ? '0' + day : day);
+}
+function getYesterdayStr() {
+  const d = new Date();
+  d.setDate(d.getDate() - 1);
+  const m = d.getMonth() + 1;
+  const day = d.getDate();
+  return d.getFullYear() + '-' + (m < 10 ? '0' + m : m) + '-' + (day < 10 ? '0' + day : day);
+}
+let currentStreak = parseInt(localStorage.getItem('adhkar-streak') || '0', 10);
+let lastStreakDate = localStorage.getItem('adhkar-streak-date') || '';
+function renderStreak() {
+  const badge = document.getElementById('streakBadge');
+  const count = document.getElementById('streakCount');
+  const label = document.getElementById('streakLabel');
+  if (!badge || !count) return;
+  if (currentStreak > 0) {
+    badge.style.display = 'inline-flex';
+    count.textContent = currentStreak;
+    if (label) label.textContent = currentStreak > 1 ? 'jours' : 'jour';
+  } else {
+    badge.style.display = 'none';
+  }
+}
+function updateStreak() {
+  const today = getTodayStr();
+  const yesterday = getYesterdayStr();
+  if (lastStreakDate === today) return;
+  if (lastStreakDate === yesterday) {
+    currentStreak++;
+  } else {
+    currentStreak = 1;
+  }
+  lastStreakDate = today;
+  localStorage.setItem('adhkar-streak', String(currentStreak));
+  localStorage.setItem('adhkar-streak-date', lastStreakDate);
+  renderStreak();
+}
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', renderStreak);
+} else {
+  renderStreak();
+}
+window.addEventListener('load', function() { renderStreak(); });
 let CapacitorLocalNotifications = null;
 if (isNative && window.Capacitor.Plugins) {
   CapacitorLocalNotifications = window.Capacitor.Plugins.LocalNotifications || null;
