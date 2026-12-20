@@ -2422,7 +2422,7 @@ function celebrateSessionComplete(mode) {
   const titleEl = document.getElementById('celebrationTitle');
   if (titleEl) titleEl.textContent = mode === 'matin' ? 'Adhkar du matin terminés' : 'Adhkar du soir terminés';
   if (msgEl) msgEl.textContent = pickSessionMessage(mode);
-  openModal('modalCelebration');
+  setTimeout(function() { openModal('modalCelebration'); }, 350);
   if (typeof updateStreak === 'function') {
     try { updateStreak(); } catch(e) { console.warn('Streak error', e); }
   }
