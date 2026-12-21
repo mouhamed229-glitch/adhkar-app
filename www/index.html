@@ -1178,6 +1178,207 @@ body.focus-active .card.is-focused .focus-btn{ background:var(--acc) !important;
 }
 .voice-test-btn:active{ transform:scale(.96); }
 .hero-line, .hero-orn{ display:none; }
+/* ═══════════════ iOS VERTICAL REVERT + MODALES iOS ═══════════════ */
+/* Liste verticale (structure d'origine) */
+.cards{
+  display:none !important;
+  flex-direction:column !important;
+  overflow:visible !important;
+  padding:12px 16px 28px !important;
+  gap:16px !important;
+  max-width:680px;
+  margin:0 auto;
+  scroll-snap-type:none !important;
+}
+.cards.is-active{ display:flex !important; }
+.cards.is-active .card{
+  flex:0 0 auto !important;
+  width:auto !important;
+  max-width:none !important;
+  min-height:auto !important;
+  max-height:none !important;
+  scroll-snap-align:none !important;
+  opacity:1 !important;
+  transform:none !important;
+}
+.card{
+  display:block !important;
+  text-align:initial !important;
+  padding:20px 18px !important;
+  border-radius:30px !important;
+}
+.card .card-head{ justify-content:space-between !important; }
+.card .card-titles{ align-items:flex-start !important; }
+.card .card-footer-actions{ justify-content:flex-end !important; gap:12px !important; }
+.card-dhikr{ text-align:right !important; direction:rtl; }
+.card-translation{ text-align:left !important; direction:ltr; }
+.card-source, .card-fadl{ text-align:left !important; direction:ltr; }
+.card-count{ min-width:0 !important; }
+/* Barre du bas : on reaffiche Matin / Soir */
+.bottom-nav #navMatin,
+.bottom-nav #navSoir{ display:flex !important; }
+.bottom-nav{
+  left:12px !important;
+  right:12px !important;
+  transform:none !important;
+  width:auto !important;
+  justify-content:space-around !important;
+}
+.bottom-nav .nav-item{
+  padding:8px 10px !important;
+  font-size:10px !important;
+}
+.bottom-nav .nav-label{ font-size:10px !important; }
+/* Modales 100 % iOS : listes groupees inset */
+.modal-body{ padding:0 16px !important; }
+.modal-title{
+  font-size:28px !important;
+  font-weight:800 !important;
+  letter-spacing:-.02em !important;
+  text-align:left !important;
+  padding:0 0 6px 4px !important;
+}
+.modal-title small{
+  display:block !important;
+  text-align:left !important;
+  font-size:.8rem !important;
+  margin-top:2px !important;
+}
+.modal-close{
+  position:absolute !important;
+  top:12px !important;
+  right:12px !important;
+}
+.modal-section-title{
+  margin:22px 4px 8px !important;
+  font-size:12px !important;
+  font-weight:600 !important;
+  text-transform:uppercase !important;
+  letter-spacing:.06em !important;
+  color:var(--ink2) !important;
+}
+/* Listes groupees : theme / voix */
+.theme-options, .voice-options{
+  background:var(--gl) !important;
+  border:1px solid var(--glb) !important;
+  border-radius:18px !important;
+  overflow:hidden !important;
+  gap:0 !important;
+  box-shadow:inset 0 1px 1px var(--gh) !important;
+}
+.theme-opt, .voice-opt{
+  background:transparent !important;
+  border:none !important;
+  border-bottom:0.5px solid var(--ios-separator) !important;
+  border-radius:0 !important;
+  padding:12px 14px !important;
+  min-height:50px !important;
+  display:flex !important;
+  align-items:center !important;
+  gap:12px !important;
+  box-shadow:none !important;
+  transition:background .15s ease !important;
+}
+.theme-opt:last-child, .voice-opt:last-child{ border-bottom:none !important; }
+.theme-opt:active, .voice-opt:active{ background:var(--ios-fill) !important; }
+.theme-opt-icon, .voice-opt-icon{
+  width:30px !important;
+  height:30px !important;
+  border-radius:8px !important;
+  background:var(--acc) !important;
+  color:#fff !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  font-size:16px !important;
+  flex-shrink:0 !important;
+}
+.theme-opt-check, .voice-opt-check{
+  margin-left:auto !important;
+  color:var(--ios-blue) !important;
+  font-size:1.1rem !important;
+}
+.theme-opt.selected, .voice-opt.selected{
+  background:transparent !important;
+  border-color:var(--ios-separator) !important;
+}
+/* Segmented controls */
+.vibe-chips{
+  background:var(--ios-fill) !important;
+  border:none !important;
+  border-radius:9px !important;
+  padding:2px !important;
+  gap:2px !important;
+  box-shadow:none !important;
+}
+.vibe-chips .opt-chip{
+  border-radius:7px !important;
+  padding:7px 8px !important;
+  font-size:13px !important;
+  font-weight:600 !important;
+  color:var(--ink) !important;
+  background:transparent !important;
+  box-shadow:none !important;
+}
+.vibe-chips .opt-chip.selected{
+  background:#FFFFFF !important;
+  color:#000 !important;
+  box-shadow:0 1px 2px rgba(0,0,0,.10) !important;
+}
+[data-theme=dark] .vibe-chips .opt-chip.selected{
+  background:#636366 !important;
+  color:#fff !important;
+}
+/* Boutons de test / reset : lignes iOS */
+.voice-test-btn{
+  background:var(--gl) !important;
+  border:1px solid var(--glb) !important;
+  border-radius:18px !important;
+  padding:14px 16px !important;
+  text-align:left !important;
+  color:var(--ios-blue) !important;
+  font-weight:600 !important;
+  box-shadow:inset 0 1px 1px var(--gh) !important;
+  margin:8px 0 !important;
+}
+.voice-test-btn:active{ transform:scale(.98) !important; }
+.voice-test-btn[onclick*="resetAllProgress"]{
+  color:var(--ios-red) !important;
+}
+/* Aide : accordéons iOS */
+.aide-accordion{
+  background:var(--gl) !important;
+  border:1px solid var(--glb) !important;
+  border-radius:14px !important;
+  margin-bottom:8px !important;
+  overflow:hidden !important;
+  box-shadow:inset 0 1px 1px var(--gh) !important;
+}
+.aide-accordion summary{
+  padding:14px 16px !important;
+  font-family:var(--ui-font) !important;
+  font-weight:600 !important;
+  color:var(--ink) !important;
+  list-style:none !important;
+}
+.aide-accordion summary::-webkit-details-marker{ display:none; }
+.aide-accordion-content{
+  padding:0 16px 14px !important;
+  font-family:var(--ui-font) !important;
+  font-size:.88rem !important;
+  color:var(--ink2) !important;
+  line-height:1.5 !important;
+}
+/* Boutons primaires iOS */
+.btn-primary{
+  background:var(--ios-blue) !important;
+  color:#fff !important;
+  border:none !important;
+  border-radius:12px !important;
+  padding:12px 16px !important;
+  font-family:var(--ui-font) !important;
+  font-weight:600 !important;
+}
 </style>
 </head>
 <body>
@@ -2853,17 +3054,7 @@ function scrollToNextCard(currentCard) {
   const nextCurrent = progressCounts[nextId] !== undefined ? progressCounts[nextId] : 0;
   if (nextTotal > 0 && nextCurrent >= nextTotal) return; // Déjà terminée, on ne scrolle pas
   // Scroll smooth vers la carte suivante
-  const container = currentCard.parentElement;
-  if (container) {
-    const cardRect = next.getBoundingClientRect();
-    const containerRect = container.getBoundingClientRect();
-    const delta = (cardRect.left + cardRect.width / 2) - (containerRect.left + containerRect.width / 2);
-    if (typeof container.scrollBy === 'function') {
-      container.scrollBy({ left: delta, behavior: 'smooth' });
-    } else {
-      container.scrollLeft += delta;
-    }
-  }
+  next.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 function setupCounter(card, cardId, total) {
   const countEl = card.querySelector('.card-count');
@@ -3686,6 +3877,41 @@ else window.addEventListener('load', () => setTimeout(hideSplash, 800));
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
   window.addEventListener('load', function(){ setTimeout(fitCards, 200); });
+})();
+</script>
+<script>
+(function(){
+  if (window.__iosVerticalRevert) return;
+  window.__iosVerticalRevert = true;
+  function clearCarouselStyles(){
+    document.querySelectorAll('.card').forEach(function(c){
+      c.style.opacity = '';
+      c.style.transform = '';
+    });
+  }
+  function addAideSections(){
+    var aide = document.getElementById('modalAide');
+    if (!aide) return;
+    if (aide.querySelector('[data-ios-added="focus"]')) return;
+    var body = aide.querySelector('.modal-body') || aide;
+    var html = ''
+      + '<details class="aide-accordion" data-ios-added="focus" open>'
+      + '<summary>Mode Focus</summary>'
+      + '<div class="aide-accordion-content">Maintenez votre doigt appuyé sur une carte (environ 0,6 s) ou appuyez sur le bouton ⛶ pour passer la carte en plein écran. Pour revenir, appuyez sur ✕ ou utilisez le bouton Retour Android : vous retrouverez exactement la carte et la position où vous étiez.</div>'
+      + '</details>'
+      + '<details class="aide-accordion" data-ios-added="streak">'
+      + '<summary>Streak (jours consécutifs)</summary>'
+      + '<div class="aide-accordion-content">Quand vous terminez toutes les invocations du matin ou du soir, un badge 🔥 apparaît en haut avec le nombre de jours consécutifs. Le compteur ne s’incrémente qu’une fois par jour et se réinitialise si vous sautez un jour.</div>'
+      + '</details>';
+    body.insertAdjacentHTML('beforeend', html);
+  }
+  function init(){
+    clearCarouselStyles();
+    addAideSections();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+  window.addEventListener('load', function(){ setTimeout(clearCarouselStyles, 300); });
 })();
 </script>
 </body>
