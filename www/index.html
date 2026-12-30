@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-palette="ivoire" data-ui="classic">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -870,9 +870,270 @@ body.focus-active .card.is-focused .focus-btn {
   .card-dhikr{font-size:1.05rem;line-height:2.2}
   .tabs{gap:7px;padding:8px 10px}
 }
+/* ═══════════════════════════════════════════════════════════
+   6 PALETTES DE COULEURS (actives aussi en mode Classique)
+   ═══════════════════════════════════════════════════════════ */
+html[data-palette="ivoire"]{
+  color-scheme:light;
+  --bg:#F8F3E6; --bg2:#FFFFFF; --bg3:#F1E8D2;
+  --grad1:#FBF7EC; --grad2:#F2EDE0;
+  --ink:#211605; --ink2:#5E4A32; --ink3:#9C8768;
+  --gold:#9C7326; --gold2:#6E4E17; --gold3:#C79A3F;
+  --acc:#9C7326; --acc2:#C79A3F;
+  --green:#215A3C; --green2:#EBF5EF; --green3:#BFE0CC;
+  --dawn:#B0611F; --dawn2:#FBE9D8;
+  --dusk:#463878; --dusk2:#EAE5F8;
+  --border:#E4D7B6; --shadow:rgba(70,48,10,.12);
+  --gl:rgba(255,255,255,.55); --glb:rgba(255,255,255,.9);
+  --gh:#ffffff; --gh2:rgba(255,255,255,.75); --gsh:rgba(40,40,40,.18);
+  --ios-separator:rgba(60,60,67,.18); --ios-fill:rgba(118,118,128,.12); --ios-green:#34C759;
+  --m3-primary:#6E4E17; --m3-on-primary:#FFF7E4;
+  --m3-primary-container:#ECD9A6; --m3-on-primary-container:#463108;
+  --m3-secondary-container:#DDD3F5; --m3-on-secondary-container:#2C2060;
+  --m3-surface-1:#FBF6EA; --m3-outline:#D8C79C;
+}
+html[data-palette="noir-or"]{
+  color-scheme:dark;
+  --bg:#14100B; --bg2:#1E1812; --bg3:#2A2117;
+  --grad1:#1C1610; --grad2:#0D0C0A;
+  --ink:#F6EFDD; --ink2:#A79F8B; --ink3:#6B6353;
+  --gold:#D9B45F; --gold2:#EFC768; --gold3:#B98E3F;
+  --acc:#D9B45F; --acc2:#EFC768;
+  --green:#5EB186; --green2:#0F2418; --green3:#234D32;
+  --dawn:#E89F5E; --dawn2:#2E1A0A;
+  --dusk:#A99BE8; --dusk2:#1C1538;
+  --border:#3E2F1F; --shadow:rgba(0,0,0,.42);
+  --gl:rgba(255,255,255,.08); --glb:rgba(255,255,255,.16);
+  --gh:rgba(255,255,255,.4); --gh2:rgba(255,255,255,.14); --gsh:rgba(0,0,0,.55);
+  --ios-separator:rgba(255,255,255,.18); --ios-fill:rgba(118,118,128,.24); --ios-green:#30D158;
+  --m3-primary:#EFC768; --m3-on-primary:#3D2C00;
+  --m3-primary-container:#4E3A15; --m3-on-primary-container:#F3E1B8;
+  --m3-secondary-container:#2F2456; --m3-on-secondary-container:#DCD4F5;
+  --m3-surface-1:#221A10; --m3-outline:#4E3E28;
+}
+html[data-palette="noir-or"] body{ background: radial-gradient(ellipse 120% 40% at 50% 0%, rgba(217,180,95,.06), transparent 70%), var(--bg); background-attachment:fixed; }
+html[data-palette="bleu-nuit"]{
+  color-scheme:dark;
+  --bg:#0A0F1A; --bg2:#101828; --bg3:#182236;
+  --grad1:#0B1220; --grad2:#060A12;
+  --ink:#E8F0FF; --ink2:#94A3C4; --ink3:#5A6A8A;
+  --gold:#5EA7FF; --gold2:#8CC2FF; --gold3:#3B82F6;
+  --acc:#5EA7FF; --acc2:#8CC2FF;
+  --green:#4ADE80; --green2:#0B2A1E; --green3:#1F5A3F;
+  --dawn:#F59E0B; --dawn2:#2A1E0A;
+  --dusk:#A78BFA; --dusk2:#1E1A3A;
+  --border:#2A3B5A; --shadow:rgba(0,0,0,.45);
+  --gl:rgba(255,255,255,.08); --glb:rgba(255,255,255,.16);
+  --gh:rgba(255,255,255,.4); --gh2:rgba(255,255,255,.14); --gsh:rgba(0,0,0,.55);
+  --ios-separator:rgba(255,255,255,.18); --ios-fill:rgba(118,118,128,.24); --ios-green:#30D158;
+  --m3-primary:#8CC2FF; --m3-on-primary:#0A2540;
+  --m3-primary-container:#1E3A5F; --m3-on-primary-container:#D6E8FF;
+  --m3-secondary-container:#2A3B5A; --m3-on-secondary-container:#DCE7FF;
+  --m3-surface-1:#101828; --m3-outline:#2A3B5A;
+}
+html[data-palette="bleu-nuit"] body{ background: radial-gradient(ellipse 120% 40% at 50% 0%, rgba(94,167,255,.06), transparent 70%), var(--bg); background-attachment:fixed; }
+html[data-palette="emeraude"]{
+  color-scheme:dark;
+  --bg:#05130E; --bg2:#0C241C; --bg3:#12352A;
+  --grad1:#071A14; --grad2:#030D0A;
+  --ink:#E8FFF2; --ink2:#8FBBA6; --ink3:#557A68;
+  --gold:#4ADE80; --gold2:#86EFAC; --gold3:#22C55E;
+  --acc:#4ADE80; --acc2:#86EFAC;
+  --green:#4ADE80; --green2:#0B2A1E; --green3:#1F5A3F;
+  --dawn:#FBBF24; --dawn2:#2A1E0A;
+  --dusk:#A78BFA; --dusk2:#1E1A3A;
+  --border:#1F3D2B; --shadow:rgba(0,0,0,.45);
+  --gl:rgba(255,255,255,.08); --glb:rgba(255,255,255,.16);
+  --gh:rgba(255,255,255,.4); --gh2:rgba(255,255,255,.14); --gsh:rgba(0,0,0,.55);
+  --ios-separator:rgba(255,255,255,.18); --ios-fill:rgba(118,118,128,.24); --ios-green:#30D158;
+  --m3-primary:#86EFAC; --m3-on-primary:#0A2E1A;
+  --m3-primary-container:#14532D; --m3-on-primary-container:#DCFCE7;
+  --m3-secondary-container:#1F3D2B; --m3-on-secondary-container:#D1FAE5;
+  --m3-surface-1:#0C241C; --m3-outline:#1F3D2B;
+}
+html[data-palette="emeraude"] body{ background: radial-gradient(ellipse 120% 40% at 50% 0%, rgba(74,222,128,.06), transparent 70%), var(--bg); background-attachment:fixed; }
+html[data-palette="porcelaine"]{
+  color-scheme:light;
+  --bg:#F2F7FF; --bg2:#FFFFFF; --bg3:#DCE9FF;
+  --grad1:#F4F8FF; --grad2:#E6F0FF;
+  --ink:#0B1A33; --ink2:#4A5F80; --ink3:#8FA3C0;
+  --gold:#2563EB; --gold2:#1D4ED8; --gold3:#3B82F6;
+  --acc:#2563EB; --acc2:#3B82F6;
+  --green:#16A34A; --green2:#E8F8ED; --green3:#B7EBC6;
+  --dawn:#EA580C; --dawn2:#FFF2E0;
+  --dusk:#6366F1; --dusk2:#ECEBFB;
+  --border:#BFDBFE; --shadow:rgba(30,58,138,.12);
+  --gl:rgba(255,255,255,.55); --glb:rgba(255,255,255,.9);
+  --gh:#ffffff; --gh2:rgba(255,255,255,.75); --gsh:rgba(40,40,40,.18);
+  --ios-separator:rgba(60,60,67,.18); --ios-fill:rgba(118,118,128,.12); --ios-green:#34C759;
+  --m3-primary:#2563EB; --m3-on-primary:#FFFFFF;
+  --m3-primary-container:#DBEAFE; --m3-on-primary-container:#1E3A8A;
+  --m3-secondary-container:#E0E7FF; --m3-on-secondary-container:#3730A3;
+  --m3-surface-1:#FFFFFF; --m3-outline:#BFDBFE;
+}
+html[data-palette="sauge"]{
+  color-scheme:light;
+  --bg:#EFF5EE; --bg2:#FFFFFF; --bg3:#D7E6D5;
+  --grad1:#F3F7F2; --grad2:#E4EEE3;
+  --ink:#142417; --ink2:#4F6652; --ink3:#8AA08C;
+  --gold:#3F6B45; --gold2:#2F5434; --gold3:#5B8A62;
+  --acc:#3F6B45; --acc2:#5B8A62;
+  --green:#2E7D32; --green2:#E8F8ED; --green3:#B7EBC6;
+  --dawn:#C05621; --dawn2:#FFF2E0;
+  --dusk:#6B46C1; --dusk2:#ECEBFB;
+  --border:#BFD8BD; --shadow:rgba(47,84,52,.12);
+  --gl:rgba(255,255,255,.55); --glb:rgba(255,255,255,.9);
+  --gh:#ffffff; --gh2:rgba(255,255,255,.75); --gsh:rgba(40,40,40,.18);
+  --ios-separator:rgba(60,60,67,.18); --ios-fill:rgba(118,118,128,.12); --ios-green:#34C759;
+  --m3-primary:#3F6B45; --m3-on-primary:#FFFFFF;
+  --m3-primary-container:#D7E6D5; --m3-on-primary-container:#1F3D22;
+  --m3-secondary-container:#E3EFE1; --m3-on-secondary-container:#2F5434;
+  --m3-surface-1:#FFFFFF; --m3-outline:#BFD8BD;
+}
+/* ═══════════════════════════════════════════════════════════
+   STYLE iOS LIQUID GLASS — actif seulement si data-ui="ios"
+   ═══════════════════════════════════════════════════════════ */
+.ios-glow{ display:none; }
+html[data-ui="ios"] .ios-glow{ display:block; position:fixed; width:80vmax; height:80vmax; border-radius:50%; background:radial-gradient(circle, var(--acc), transparent 62%); pointer-events:none; z-index:-1; will-change:transform; }
+html[data-ui="ios"] .ios-glow.g1{ top:-20vmax; left:-20vmax; opacity:.22; animation:iosDrift1 28s ease-in-out infinite alternate; }
+html[data-ui="ios"] .ios-glow.g2{ bottom:-20vmax; right:-20vmax; opacity:.14; animation:iosDrift2 34s ease-in-out infinite alternate; }
+@keyframes iosDrift1{ from{transform:translate(0,0)} to{transform:translate(12vmax,18vmax)} }
+@keyframes iosDrift2{ from{transform:translate(0,0)} to{transform:translate(-12vmax,-18vmax)} }
+@media (prefers-reduced-motion:reduce){ html[data-ui="ios"] .ios-glow{ animation:none; } }
+html[data-ui="ios"] body{
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display','Helvetica Neue','Segoe UI',sans-serif;
+  background:radial-gradient(120% 80% at 50% 0%, var(--grad1), var(--grad2));
+  background-attachment:fixed;
+  color:var(--ink);
+  padding-top:0;
+  padding-bottom:calc(96px + var(--safe-b));
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+html[data-ui="ios"] .hero h1,
+html[data-ui="ios"] .card-title-ar,
+html[data-ui="ios"] .card-dhikr,
+html[data-ui="ios"] .ayah,
+html[data-ui="ios"] .sp-t1 { font-family:'Amiri','SF Arabic',serif; }
+html[data-ui="ios"] .hero{
+  position:sticky; top:0; z-index:50; text-align:start;
+  background:linear-gradient(145deg, var(--gh2), transparent 55%), var(--gl);
+  -webkit-backdrop-filter:blur(24px) saturate(1.8); backdrop-filter:blur(24px) saturate(1.8);
+  border-bottom:1px solid var(--glb);
+  padding:calc(14px + var(--safe-t)) 20px 14px;
+  transition:padding .22s cubic-bezier(.34,1.45,.5,1);
+}
+html[data-ui="ios"] .hero h1{ font-size:32px; line-height:1.15; font-weight:800; letter-spacing:-.02em; color:var(--ink); margin:0 0 2px; transition:font-size .22s cubic-bezier(.34,1.45,.5,1); }
+html[data-ui="ios"] .hero-orn{ display:none; }
+html[data-ui="ios"] .hero-sub{ font-size:.82rem; color:var(--ink2); }
+html[data-ui="ios"] .hero-sub2{ font-family:inherit; font-style:normal; font-size:.72rem; color:var(--ink3); }
+html[data-ui="ios"] .hero-line{ display:none; }
+html[data-ui="ios"] .hero-hijri{ font-family:inherit; font-size:.72rem; color:var(--ink2); margin-top:6px; }
+html[data-ui="ios"] #streakBadge{ background:linear-gradient(145deg, var(--gh2), transparent 55%), var(--gl); backdrop-filter:blur(24px) saturate(1.8); border:1px solid var(--glb); color:var(--ink); box-shadow:inset 0 1px 1px var(--gh), 0 6px 16px -6px var(--gsh); border-radius:999px; font-family:inherit; font-size:.78rem; padding:5px 12px; }
+html[data-ui="ios"] .hero.is-scrolled{ padding-top:calc(8px + var(--safe-t)); padding-bottom:8px; }
+html[data-ui="ios"] .hero.is-scrolled h1{ font-size:19px; }
+html[data-ui="ios"] .hero.is-scrolled .hero-sub,
+html[data-ui="ios"] .hero.is-scrolled .hero-sub2,
+html[data-ui="ios"] .hero.is-scrolled .hero-hijri,
+html[data-ui="ios"] .hero.is-scrolled #streakBadge,
+html[data-ui="ios"] .hero.is-scrolled #installBtn{ display:none; }
+html[data-ui="ios"] .hero #bellBtn{ background:linear-gradient(145deg, var(--gh2), transparent 55%), var(--gl); backdrop-filter:blur(24px) saturate(1.8); border:1px solid var(--glb); color:var(--acc); box-shadow:inset 0 1px 1px var(--gh), 0 6px 16px -6px var(--gsh); width:44px; height:44px; top:calc(12px + var(--safe-t)); left:16px; font-size:1.15rem; }
+html[data-ui="ios"] .tabs{ position:relative; top:auto; display:flex; gap:2px; padding:3px; margin:12px 20px 6px; background:linear-gradient(145deg, var(--gh2), transparent 55%), var(--gl); backdrop-filter:blur(24px) saturate(1.8); border:1px solid var(--glb); box-shadow:inset 0 1px 1px var(--gh), 0 6px 16px -8px var(--gsh); border-radius:10px; }
+html[data-ui="ios"] .tabs .tab{ flex:1; display:flex; align-items:center; justify-content:center; gap:6px; padding:8px 6px; border-radius:7px; background:transparent; border:none; box-shadow:none; font-family:inherit; font-weight:600; font-size:.85rem; color:var(--ink); transition:transform .2s cubic-bezier(.34,1.56,.64,1), background .2s ease, color .2s ease; }
+html[data-ui="ios"] .tabs .tab .tfr{ display:none; }
+html[data-ui="ios"] .tabs .tab .ti{ font-size:1rem; }
+html[data-ui="ios"] .tabs .tab:active{ transform:scale(.96); }
+html[data-ui="ios"] .tabs .tab.is-active{ background:var(--acc); color:var(--m3-on-primary); box-shadow:0 2px 10px -2px var(--acc); }
+html[data-ui="ios"] .global-progress{ margin:12px 20px 4px; padding:0; background:transparent; border:none; }
+html[data-ui="ios"] .global-progress-text{ font-family:inherit; font-size:.8rem; color:var(--ink2); }
+html[data-ui="ios"] .global-progress-bar{ height:4px; border-radius:999px; background:linear-gradient(145deg, var(--gh2), transparent 55%), var(--gl); border:1px solid var(--glb); overflow:hidden; margin-top:6px; }
+html[data-ui="ios"] .global-progress-fill{ background:var(--acc); border-radius:999px; box-shadow:0 0 12px var(--acc); }
+html[data-ui="ios"] .listen-all-row{ margin:8px 20px; }
+html[data-ui="ios"] .listen-all-btn{ width:100%; background:linear-gradient(145deg, var(--gh2), transparent 55%), var(--gl); backdrop-filter:blur(24px) saturate(1.8); border:1px solid var(--glb); box-shadow:inset 0 1px 1px var(--gh), 0 8px 20px -10px var(--gsh); color:var(--acc); border-radius:18px; padding:12px 16px; font-family:inherit; font-weight:600; font-size:.92rem; display:flex; align-items:center; justify-content:center; gap:8px; transition:transform .2s cubic-bezier(.34,1.56,.64,1); }
+html[data-ui="ios"] .listen-all-btn:active{ transform:scale(.96); }
+/* Liste verticale (structure conservée) + verre */
+html[data-ui="ios"] .cards{ display:none; flex-direction:column; overflow:visible; padding:12px 16px 28px; gap:16px; max-width:680px; margin:0 auto; }
+html[data-ui="ios"] .cards.is-active{ display:flex; }
+html[data-ui="ios"] .card{ background:linear-gradient(145deg, var(--gh2), transparent 55%), var(--gl); border:1px solid var(--glb); box-shadow:inset 0 1px 1px var(--gh), inset 0 -1px 1px rgba(0,0,0,.06), 0 14px 36px -14px var(--gsh); border-radius:30px; padding:22px 18px; display:block; text-align:initial; transition:transform .12s ease, background .2s ease; }
+html[data-ui="ios"] .card::before{ display:none; }
+html[data-ui="ios"] .card.is-tappable:active{ transform:scale(.985); filter:brightness(.97); }
+html[data-ui="ios"] .card-title-ar{ font-size:1.15rem; font-weight:700; color:var(--ink); }
+html[data-ui="ios"] .card-title-fr{ font-family:inherit; font-size:.8rem; color:var(--ink2); }
+html[data-ui="ios"] .card-source{ font-family:inherit; font-size:.72rem; color:var(--ink3); }
+html[data-ui="ios"] .card-dhikr{ color:var(--ink); font-size:1.3rem; line-height:2.05; }
+html[data-ui="ios"] .card-translation{ font-family:inherit; color:var(--ink2); font-size:.9rem; line-height:1.55; }
+html[data-ui="ios"] .card-fadl{ font-family:inherit; font-size:.8rem; color:var(--ink2); opacity:.85; }
+html[data-ui="ios"] .card-count{ background:linear-gradient(145deg, var(--gh2), transparent 55%), var(--gl); backdrop-filter:blur(24px) saturate(1.8); border:1px solid var(--glb); color:var(--ink); border-radius:999px; padding:6px 14px; font-family:inherit; font-weight:200; font-variant-numeric:tabular-nums; font-size:1.05rem; box-shadow:inset 0 1px 1px var(--gh), 0 6px 16px -6px var(--gsh); min-width:48px; text-align:center; }
+html[data-ui="ios"] .audio-btn{ background:linear-gradient(145deg, var(--gh2), transparent 55%), var(--gl); backdrop-filter:blur(24px) saturate(1.8); border:1px solid var(--glb); box-shadow:inset 0 1px 1px var(--gh), 0 6px 16px -6px var(--gsh); color:var(--acc); border-radius:999px; height:44px; padding:0 18px; font-family:inherit; font-weight:600; font-size:.8rem; transition:transform .2s cubic-bezier(.34,1.56,.64,1), background .2s ease, color .2s ease; }
+html[data-ui="ios"] .audio-btn:active{ transform:scale(.9); }
+html[data-ui="ios"] .audio-btn.is-playing{ background:var(--acc); color:var(--m3-on-primary); box-shadow:0 4px 16px -4px var(--acc); }
+html[data-ui="ios"] .copy-btn, html[data-ui="ios"] .focus-btn{ width:44px; height:44px; background:linear-gradient(145deg, var(--gh2), transparent 55%), var(--gl); backdrop-filter:blur(24px) saturate(1.8); border:1px solid var(--glb); box-shadow:inset 0 1px 1px var(--gh), 0 6px 16px -6px var(--gsh); color:var(--acc); border-radius:999px; font-size:1.1rem; display:flex; align-items:center; justify-content:center; transition:transform .2s cubic-bezier(.34,1.56,.64,1); }
+html[data-ui="ios"] .copy-btn:active, html[data-ui="ios"] .focus-btn:active{ transform:scale(.9); }
+html[data-ui="ios"] .bottom-nav{ position:fixed; left:50%; right:auto; transform:translateX(-50%); bottom:calc(16px + var(--safe-b)); height:auto; padding:6px; display:flex; align-items:center; gap:4px; background:linear-gradient(145deg, var(--gh2), transparent 55%), var(--gl); backdrop-filter:blur(24px) saturate(1.8); border:1px solid var(--glb); box-shadow:inset 0 1px 1px var(--gh), inset 0 -1px 1px rgba(0,0,0,.06), 0 14px 36px -14px var(--gsh); border-radius:34px; z-index:60; width:auto; }
+html[data-ui="ios"] .bottom-nav .nav-item{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; background:transparent; border:none; color:var(--ink2); font-family:inherit; font-size:11px; font-weight:500; padding:8px 18px; border-radius:28px; box-shadow:none; transition:transform .2s cubic-bezier(.34,1.56,.64,1), background .2s ease, color .2s ease; }
+html[data-ui="ios"] .bottom-nav .nav-item:active{ transform:scale(.9); }
+html[data-ui="ios"] .bottom-nav .nav-item.active{ background:var(--acc); color:var(--m3-on-primary); }
+html[data-ui="ios"] .bottom-nav .nav-icon{ font-size:1.3rem; line-height:1; }
+html[data-ui="ios"] .bottom-nav .nav-label{ font-size:11px; }
+html[data-ui="ios"] .bottom-nav .nav-sep{ display:none; }
+html[data-ui="ios"] #navMatin, html[data-ui="ios"] #navSoir{ display:none; }
+html[data-ui="ios"] .modal-overlay{ background:rgba(0,0,0,.4); backdrop-filter:blur(8px); }
+html[data-ui="ios"] .modal{ background:linear-gradient(145deg, var(--gh2), transparent 55%), var(--gl); backdrop-filter:blur(24px) saturate(1.8); border:1px solid var(--glb); border-radius:30px 30px 0 0; box-shadow:inset 0 1px 1px var(--gh), 0 -14px 40px -14px var(--gsh); animation:iosSheetUp .5s cubic-bezier(.34,1.45,.5,1); padding-bottom:calc(28px + var(--safe-b)); max-height:88vh; }
+@keyframes iosSheetUp{ from{transform:translateY(100%)} to{transform:translateY(0)} }
+html[data-ui="ios"] .modal-handle{ width:38px; height:5px; background:var(--ink3); opacity:.4; border-radius:3px; margin:10px auto 16px; }
+html[data-ui="ios"] .modal-title{ font-family:inherit; font-size:20px; font-weight:700; color:var(--ink); text-align:center; letter-spacing:-.02em; }
+html[data-ui="ios"] .modal-title small{ font-weight:400; font-size:.8rem; color:var(--ink2); display:block; margin-top:4px; }
+html[data-ui="ios"] .modal-close{ width:32px; height:32px; border-radius:999px; background:var(--gl); border:1px solid var(--glb); color:var(--ink2); font-size:.9rem; display:flex; align-items:center; justify-content:center; }
+html[data-ui="ios"] .modal-section-title{ font-family:inherit; font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:.06em; color:var(--ink2); margin:20px 4px 8px; }
+html[data-ui="ios"] .theme-opt, html[data-ui="ios"] .voice-opt{ background:var(--gl); border:1px solid var(--glb); border-radius:14px; padding:14px 16px; box-shadow:inset 0 1px 1px var(--gh); }
+html[data-ui="ios"] .theme-opt.selected, html[data-ui="ios"] .voice-opt.selected{ background:linear-gradient(145deg, var(--gh2), transparent 55%), var(--gl); border-color:var(--acc); }
+html[data-ui="ios"] .theme-opt-check, html[data-ui="ios"] .voice-opt-check{ color:var(--acc); }
+html[data-ui="ios"] .vibe-chips{ display:flex; gap:2px; background:var(--gl); border:1px solid var(--glb); border-radius:10px; padding:3px; }
+html[data-ui="ios"] .vibe-chips .opt-chip{ flex:1; text-align:center; padding:8px 6px; border-radius:8px; border:none; background:transparent; color:var(--ink); font-family:inherit; font-size:.8rem; font-weight:600; }
+html[data-ui="ios"] .vibe-chips .opt-chip.selected{ background:var(--acc); color:var(--m3-on-primary); }
+html[data-ui="ios"] .footer{ background:transparent; border-top:1px solid var(--glb); font-family:inherit; color:var(--ink2); text-align:center; padding:24px 20px 32px; margin-top:8px; }
+html[data-ui="ios"] body.focus-active .card.is-focused{ background:radial-gradient(120% 80% at 50% 0%, var(--grad1), var(--grad2)); }
+html[data-ui="ios"] body.focus-active .card.is-focused .focus-btn{ background:var(--acc); color:var(--m3-on-primary); border-color:var(--acc); }
+/* ═══ Hub Réglages iOS (Thèmes & Style) ═══ */
+.ios-styles-modal{ font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',sans-serif; }
+.ios-sheet-topbar{ display:flex; align-items:center; justify-content:space-between; padding:6px 16px 10px; }
+.ios-back-btn{ background:transparent; border:none; color:var(--acc); font-family:inherit; font-size:16px; font-weight:500; padding:6px 0; display:flex; align-items:center; gap:4px; cursor:pointer; }
+.ios-sheet-title{ font-family:inherit; font-size:17px; font-weight:600; color:var(--ink); }
+.ios-ok-btn{ background:transparent; border:none; color:var(--acc); font-family:inherit; font-size:16px; font-weight:600; padding:6px 0; cursor:pointer; }
+.ios-styles-body{ padding:0 16px 24px; overflow-y:auto; max-height:72vh; }
+.ios-page{ display:none; }
+.ios-page.is-active{ display:block; animation:iosPageIn .32s cubic-bezier(.34,1.45,.5,1); }
+@keyframes iosPageIn{ from{opacity:0;transform:translateX(30px)} to{opacity:1;transform:translateX(0)} }
+.ios-large-title{ font-family:inherit; font-size:32px; font-weight:800; letter-spacing:-.02em; color:var(--ink); margin:8px 4px 18px; }
+.ios-section-label{ font-family:inherit; font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:.06em; color:var(--ink2); margin:22px 4px 8px; }
+.ios-list-group{ background:var(--gl); border:1px solid var(--glb); border-radius:18px; overflow:hidden; box-shadow:inset 0 1px 1px var(--gh); }
+.ios-list-row{ display:flex; align-items:center; gap:12px; padding:12px 14px; min-height:50px; border-bottom:0.5px solid var(--ios-separator, rgba(60,60,67,.18)); font-family:inherit; color:var(--ink); cursor:pointer; }
+.ios-list-row:last-child{ border-bottom:none; }
+.ios-row-icon{ width:30px; height:30px; border-radius:8px; background:var(--acc); color:var(--m3-on-primary); display:flex; align-items:center; justify-content:center; font-size:16px; flex-shrink:0; }
+.ios-row-label{ font-size:16px; font-weight:500; }
+.ios-row-value{ margin-left:auto; font-size:15px; color:var(--ink2); }
+.ios-chevron{ margin-left:6px; color:var(--ink3); font-size:18px; }
+.ios-segmented{ display:flex; gap:2px; background:var(--gl); border:1px solid var(--glb); border-radius:9px; padding:2px; }
+.ios-seg-btn{ flex:1; padding:8px 6px; border-radius:7px; border:none; background:transparent; color:var(--ink); font-family:inherit; font-size:14px; font-weight:600; cursor:pointer; }
+.ios-seg-btn.selected{ background:var(--acc); color:var(--m3-on-primary); box-shadow:0 1px 2px rgba(0,0,0,.10); }
+.ios-footnote{ font-family:inherit; font-size:12px; color:var(--ink3); margin:14px 4px; line-height:1.4; }
+.ios-theme-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; padding-bottom:20px; }
+.ios-theme-card{ background:var(--gl); border:1px solid var(--glb); border-radius:18px; padding:0; overflow:hidden; display:flex; flex-direction:column; cursor:pointer; box-shadow:inset 0 1px 1px var(--gh); }
+.ios-theme-card.selected{ border-color:var(--acc); box-shadow:0 0 0 2px var(--acc); }
+.ios-theme-swatch{ height:72px; display:flex; align-items:center; justify-content:center; }
+.ios-theme-swatch i{ width:28px; height:28px; border-radius:50%; border:2px solid; display:block; }
+.ios-theme-name{ padding:10px 8px; text-align:center; font-family:inherit; font-size:13px; font-weight:600; color:var(--ink); }
+.ios-switch{ position:relative; display:inline-block; width:52px; height:32px; margin-left:auto; flex-shrink:0; }
+.ios-switch input{ display:none; }
+.ios-switch span{ position:absolute; inset:0; border-radius:999px; background:var(--ios-fill, rgba(118,118,128,.24)); transition:background .2s ease; }
+.ios-switch span::after{ content:''; position:absolute; top:2px; left:2px; width:28px; height:28px; border-radius:50%; background:#fff; box-shadow:0 2px 4px rgba(0,0,0,.2); transition:transform .25s cubic-bezier(.34,1.56,.64,1); }
+.ios-switch input:checked + span{ background:var(--ios-green, #34C759); }
+.ios-switch input:checked + span::after{ transform:translateX(20px); }
 </style>
 </head>
 <body>
+<i class="ios-glow g1" aria-hidden="true"></i>
+<i class="ios-glow g2" aria-hidden="true"></i>
 
 <!-- SPLASH -->
 <div id="splash">
@@ -1662,6 +1923,14 @@ body.focus-active .card.is-focused .focus-btn {
     <div class="modal-body">
       <div class="modal-section-title">🎨 Apparence</div>
       <div class="theme-options">
+        <div class="theme-opt" onclick="openModal('modalStyles')" style="margin-bottom:12px; border:1.5px solid var(--gold);">
+          <span class="theme-opt-icon">🎨</span>
+          <div class="theme-opt-info">
+            <div class="theme-opt-name">Thèmes & Style d'interface</div>
+            <div class="theme-opt-desc">6 palettes + look iOS Liquid Glass</div>
+          </div>
+          <span class="theme-opt-check" style="opacity:1">›</span>
+        </div>
         <div class="theme-opt" id="opt-light" onclick="setTheme('light')">
           <span class="theme-opt-icon">☀️</span>
           <div class="theme-opt-info">
@@ -1744,6 +2013,87 @@ body.focus-active .card.is-focused .focus-btn {
   </div>
 </div>
 
+<!-- MODAL THÈMES & STYLES iOS -->
+<div class="modal-overlay" id="modalStyles" onclick="closeOnOverlay(event,'modalStyles')">
+  <div class="modal ios-styles-modal">
+    <div class="modal-handle"></div>
+    <div class="ios-sheet-topbar">
+      <button class="ios-back-btn" id="iosStylesBack" onclick="iosStylesGo('main')" style="visibility:hidden">‹ Retour</button>
+      <div class="ios-sheet-title" id="iosStylesTitle">Réglages</div>
+      <button class="ios-ok-btn" onclick="closeModal('modalStyles')">OK</button>
+    </div>
+    <div class="modal-body ios-styles-body" id="stylesPageRoot">
+      <div class="ios-page is-active" data-ios-page="main">
+        <h2 class="ios-large-title">Réglages</h2>
+        <div class="ios-section-label">APPARENCE</div>
+        <div class="ios-list-group">
+          <div class="ios-list-row" onclick="iosStylesGo('themes')">
+            <span class="ios-row-icon">🎨</span>
+            <span class="ios-row-label">Thème</span>
+            <span class="ios-row-value" id="iosThemeValue">Ivoire</span>
+            <span class="ios-chevron">›</span>
+          </div>
+          <div class="ios-list-row">
+            <span class="ios-row-icon">🕒</span>
+            <span class="ios-row-label">Thème selon l'heure</span>
+            <label class="ios-switch"><input type="checkbox" id="iosAutoTime" onchange="setAutoTime(this.checked)"><span></span></label>
+          </div>
+        </div>
+        <div class="ios-section-label">INTERFACE</div>
+        <div class="ios-list-group">
+          <div class="ios-list-row" style="flex-direction:column;align-items:stretch;gap:10px;cursor:default">
+            <div style="display:flex;align-items:center;gap:12px">
+              <span class="ios-row-icon">✨</span>
+              <span class="ios-row-label">Style d'interface</span>
+            </div>
+            <div class="ios-segmented" id="iosUiSeg">
+              <button class="ios-seg-btn" data-ui="classic" onclick="setUiStyle('classic')">Classique</button>
+              <button class="ios-seg-btn" data-ui="ios" onclick="setUiStyle('ios')">iOS Liquid Glass</button>
+            </div>
+          </div>
+        </div>
+        <div class="ios-footnote">Le style iOS Liquid Glass ajoute du verre dépoli, des lueurs animées et des feuilles iOS. Vous pouvez revenir au style Classique à tout moment.</div>
+        <div class="ios-section-label">AUTRES</div>
+        <div class="ios-list-group">
+          <div class="ios-list-row" onclick="openModal('modalTheme')">
+            <span class="ios-row-icon">⚙️</span>
+            <span class="ios-row-label">Tous les réglages</span>
+            <span class="ios-chevron">›</span>
+          </div>
+        </div>
+      </div>
+      <div class="ios-page" data-ios-page="themes">
+        <h2 class="ios-large-title">Thème</h2>
+        <div class="ios-theme-grid">
+          <button class="ios-theme-card" data-palette="noir-or" onclick="pickPalette('noir-or')">
+            <span class="ios-theme-swatch" style="background:#1C1610"><i style="border-color:#D9B45F"></i></span>
+            <span class="ios-theme-name">Noir & or</span>
+          </button>
+          <button class="ios-theme-card" data-palette="bleu-nuit" onclick="pickPalette('bleu-nuit')">
+            <span class="ios-theme-swatch" style="background:#0B1220"><i style="border-color:#5EA7FF"></i></span>
+            <span class="ios-theme-name">Bleu nuit</span>
+          </button>
+          <button class="ios-theme-card" data-palette="emeraude" onclick="pickPalette('emeraude')">
+            <span class="ios-theme-swatch" style="background:#071A14"><i style="border-color:#4ADE80"></i></span>
+            <span class="ios-theme-name">Émeraude</span>
+          </button>
+          <button class="ios-theme-card" data-palette="ivoire" onclick="pickPalette('ivoire')">
+            <span class="ios-theme-swatch" style="background:#FBF7EC"><i style="border-color:#9C7326"></i></span>
+            <span class="ios-theme-name">Ivoire</span>
+          </button>
+          <button class="ios-theme-card" data-palette="porcelaine" onclick="pickPalette('porcelaine')">
+            <span class="ios-theme-swatch" style="background:#F4F8FF"><i style="border-color:#2563EB"></i></span>
+            <span class="ios-theme-name">Porcelaine</span>
+          </button>
+          <button class="ios-theme-card" data-palette="sauge" onclick="pickPalette('sauge')">
+            <span class="ios-theme-swatch" style="background:#F3F7F2"><i style="border-color:#3F6B45"></i></span>
+            <span class="ios-theme-name">Sauge</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 <!-- MODAL PARTAGE -->
 <div class="modal-overlay" id="modalShare" onclick="closeOnOverlay(event,'modalShare')">
   <div class="modal">
@@ -3154,6 +3504,12 @@ if (CapacitorApp) {
       closeModal(openModalEl.id, true);
       return;
     }
+        // 1.5. Mode Focus actif ? -> le quitter
+    const focusedCard = document.querySelector('.card.is-focused');
+    if (focusedCard) {
+      toggleFocusMode(focusedCard);
+      return;
+    }
     // 2. On est sur "Soir" ? → revenir à "Matin"
     if (currentMode === 'soir') {
       setMode('matin');
@@ -3302,6 +3658,113 @@ function hideSplash() {
 }
 if (document.readyState === 'complete') setTimeout(hideSplash, 800);
 else window.addEventListener('load', () => setTimeout(hideSplash, 800));
+</script>
+<script>
+(function(){
+  const PALETTES = {
+    'ivoire':{label:'Ivoire',dark:false},
+    'noir-or':{label:'Noir & or',dark:true},
+    'bleu-nuit':{label:'Bleu nuit',dark:true},
+    'emeraude':{label:'Émeraude',dark:true},
+    'porcelaine':{label:'Porcelaine',dark:false},
+    'sauge':{label:'Sauge',dark:false}
+  };
+  let currentPalette = localStorage.getItem('adhkar-palette') || 'ivoire';
+  let autoTime = localStorage.getItem('adhkar-auto-time') === 'true';
+  let uiStyle = localStorage.getItem('adhkar-ui-style') || 'classic';
+  function applyPalette(p){
+    if (autoTime) {
+      const h = new Date().getHours();
+      p = (h >= 6 && h < 18) ? 'ivoire' : 'noir-or';
+    }
+    if (p === 'auto') p = matchMedia('(prefers-color-scheme:dark)').matches ? 'noir-or' : 'ivoire';
+    if (!PALETTES[p]) p = 'ivoire';
+    document.documentElement.setAttribute('data-palette', p);
+    const isDark = PALETTES[p].dark;
+    document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+    document.querySelectorAll('.ios-theme-card').forEach(el=>{ el.classList.toggle('selected', el.dataset.palette === p); });
+    const lbl = document.getElementById('iosThemeValue');
+    if (lbl) lbl.textContent = PALETTES[p].label;
+    const meta = document.getElementById('themeColorMeta');
+    if (meta) meta.content = isDark ? '#0D0C0A' : '#FBF7EC';
+    ['light','dark','auto'].forEach(x=>{
+      const el = document.getElementById('opt-'+x);
+      if (el) {
+        let sel = false;
+        if (x === 'light') sel = !isDark;
+        else if (x === 'dark') sel = isDark;
+        else sel = false;
+        el.classList.toggle('selected', sel);
+      }
+    });
+  }
+  function setPalette(p){ currentPalette = p; localStorage.setItem('adhkar-palette', p); applyPalette(p); }
+  function applyUiStyle(s){
+    uiStyle = s;
+    document.documentElement.setAttribute('data-ui', s === 'ios' ? 'ios' : 'classic');
+    document.querySelectorAll('.ios-seg-btn').forEach(b=> b.classList.toggle('selected', b.dataset.ui === s));
+    if (s !== 'ios') {
+      const hero = document.querySelector('.hero');
+      if (hero) hero.classList.remove('is-scrolled');
+    }
+  }
+  function setUiStyle(s){ uiStyle = s; localStorage.setItem('adhkar-ui-style', s); applyUiStyle(s); }
+  function setAutoTime(v){ autoTime = v; localStorage.setItem('adhkar-auto-time', v ? 'true' : 'false'); applyPalette(currentPalette); }
+  window.pickPalette = function(p){ setPalette(p); setTimeout(()=>{ if(typeof iosStylesGo === 'function') iosStylesGo('main'); }, 180); };
+  window.setUiStyle = setUiStyle;
+  window.setAutoTime = setAutoTime;
+  window.iosStylesGo = function(page){
+    const root = document.getElementById('stylesPageRoot');
+    if (!root) return;
+    root.querySelectorAll('.ios-page').forEach(pg=>{
+      pg.classList.toggle('is-active', pg.dataset.iosPage === page);
+    });
+    const back = document.getElementById('iosStylesBack');
+    const title = document.getElementById('iosStylesTitle');
+    if (back) back.style.visibility = page === 'main' ? 'hidden' : 'visible';
+    if (title) title.textContent = page === 'main' ? 'Réglages' : (page === 'themes' ? 'Thème' : 'Interface');
+  };
+  window.iosStylesBack = function(){
+    const root = document.getElementById('stylesPageRoot');
+    if (!root) return;
+    const active = root.querySelector('.ios-page.is-active');
+    if (active && active.dataset.iosPage !== 'main') iosStylesGo('main');
+  };
+  function bindLegacy(){
+    ['light','dark','auto'].forEach(k=>{
+      const el = document.getElementById('opt-'+k);
+      if (el) el.addEventListener('click', ()=>{
+        setPalette(k==='light' ? 'ivoire' : k==='dark' ? 'noir-or' : 'auto');
+      });
+    });
+  }
+  function initScroll(){
+    const hero = document.querySelector('.hero');
+    if (!hero) return;
+    function onScroll(){
+      if (document.documentElement.getAttribute('data-ui') === 'ios') {
+        hero.classList.toggle('is-scrolled', window.scrollY > 36);
+      } else {
+        hero.classList.remove('is-scrolled');
+      }
+    }
+    window.addEventListener('scroll', onScroll, {passive:true});
+    window.addEventListener('load', onScroll);
+    onScroll();
+  }
+  function init(){
+    applyUiStyle(uiStyle);
+    applyPalette(currentPalette);
+    bindLegacy();
+    initScroll();
+    const autoSwitch = document.getElementById('iosAutoTime');
+    if (autoSwitch) autoSwitch.checked = autoTime;
+    setInterval(()=>{ if (autoTime) applyPalette(currentPalette); }, 60000);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+  window.addEventListener('load', function(){ setTimeout(init, 200); });
+})();
 </script>
 </body>
 </html>
