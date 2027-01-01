@@ -1129,6 +1129,33 @@ html[data-ui="ios"] body.focus-active .card.is-focused .focus-btn{ background:va
 .ios-switch span::after{ content:''; position:absolute; top:2px; left:2px; width:28px; height:28px; border-radius:50%; background:#fff; box-shadow:0 2px 4px rgba(0,0,0,.2); transition:transform .25s cubic-bezier(.34,1.56,.64,1); }
 .ios-switch input:checked + span{ background:var(--ios-green, #34C759); }
 .ios-switch input:checked + span::after{ transform:translateX(20px); }
+/* ═══ iOS scroll & overlap fixes ═══ */
+html[data-ui="ios"] .hero,
+html[data-ui="ios"] .hero.is-scrolled{
+  position: relative !important;
+  top: auto !important;
+  padding: calc(14px + var(--safe-t)) 20px 14px !important;
+}
+html[data-ui="ios"] .hero h1,
+html[data-ui="ios"] .hero.is-scrolled h1{
+  font-size: 32px !important;
+}
+html[data-ui="ios"] .cards{
+  padding-bottom: calc(120px + var(--safe-b)) !important;
+}
+html[data-ui="ios"] .card{
+  scroll-margin-top: calc(18px + var(--safe-t)) !important;
+  scroll-margin-bottom: calc(110px + var(--safe-b)) !important;
+}
+html[data-ui="ios"] .bottom-nav{
+  transition: transform .3s cubic-bezier(.34,1.45,.5,1), opacity .25s ease !important;
+  will-change: transform;
+}
+html[data-ui="ios"].nav-hidden .bottom-nav{
+  transform: translateX(-50%) translateY(calc(100% + 40px + var(--safe-b))) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
 </style>
 </head>
 <body>
@@ -2892,7 +2919,12 @@ function scrollToNextCard(currentCard) {
   const nextCurrent = progressCounts[nextId] !== undefined ? progressCounts[nextId] : 0;
   if (nextTotal > 0 && nextCurrent >= nextTotal) return; // Déjà terminée, on ne scrolle pas
   // Scroll smooth vers la carte suivante
-  next.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (document.documentElement.getAttribute('data-ui') === 'ios') {
+    const top = next.getBoundingClientRect().top + window.scrollY - 12;
+    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+  } else {
+    next.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
 }
 function setupCounter(card, cardId, total) {
   const countEl = card.querySelector('.card-count');
@@ -3743,7 +3775,7 @@ else window.addEventListener('load', () => setTimeout(hideSplash, 800));
     if (!hero) return;
     function onScroll(){
       if (document.documentElement.getAttribute('data-ui') === 'ios') {
-        hero.classList.toggle('is-scrolled', window.scrollY > 36);
+        hero.classList.remove('is-scrolled');
       } else {
         hero.classList.remove('is-scrolled');
       }
@@ -3764,6 +3796,44 @@ else window.addEventListener('load', () => setTimeout(hideSplash, 800));
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
   window.addEventListener('load', function(){ setTimeout(init, 200); });
+})();
+</script>
+<script>
+(function(){
+  if (window.__iosNavAutoHide) return;
+  window.__iosNavAutoHide = true;
+  var lastY = window.scrollY;
+  var ticking = false;
+  function updateNav(){
+    ticking = false;
+    var docEl = document.documentElement;
+    var isIos = docEl.getAttribute('data-ui') === 'ios';
+    if (!isIos) {
+      docEl.classList.remove('nav-hidden');
+      lastY = window.scrollY;
+      return;
+    }
+    var y = window.scrollY;
+    var diff = y - lastY;
+    if (y < 12) {
+      docEl.classList.remove('nav-hidden');
+    } else if (diff > 6) {
+      docEl.classList.add('nav-hidden');
+    } else if (diff < -6) {
+      docEl.classList.remove('nav-hidden');
+    }
+    lastY = y;
+  }
+  window.addEventListener('scroll', function(){
+    if (!ticking) { ticking = true; requestAnimationFrame(updateNav); }
+  }, {passive:true});
+  document.addEventListener('click', function(){
+    setTimeout(function(){
+      if (document.documentElement.getAttribute('data-ui') !== 'ios') {
+        document.documentElement.classList.remove('nav-hidden');
+      }
+    }, 60);
+  });
 })();
 </script>
 </body>
