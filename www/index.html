@@ -1156,6 +1156,30 @@ html[data-ui="ios"].nav-hidden .bottom-nav{
   opacity: 0 !important;
   pointer-events: none !important;
 }
+/* ═══ Aide & Partage iOS ═══ */
+.ios-row-info{ flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
+.ios-row-sub{ font-family:inherit; font-size:12.5px; color:var(--ink2); line-height:1.35; }
+.ios-list-row:active{ background:var(--ios-fill, rgba(118,118,128,.12)); }
+.ios-link-box{
+  font-family:ui-monospace,Menlo,Consolas,monospace;
+  font-size:12px; color:var(--ink2);
+  background:var(--ios-fill, rgba(118,118,128,.12));
+  border-radius:10px; padding:10px 12px;
+  word-break:break-all; line-height:1.35;
+}
+.ios-help-item{
+  display:flex; gap:12px; padding:12px 14px;
+  border-bottom:0.5px solid var(--ios-separator, rgba(60,60,67,.18));
+  align-items:flex-start;
+}
+.ios-help-item:last-child{ border-bottom:none; }
+.ios-help-title{
+  font-family:inherit; font-size:15px; font-weight:600;
+  color:var(--ink); margin-bottom:2px;
+}
+.ios-help-desc{
+  font-family:inherit; font-size:13px; color:var(--ink2); line-height:1.45;
+}
 </style>
 </head>
 <body>
@@ -1949,42 +1973,16 @@ html[data-ui="ios"].nav-hidden .bottom-nav{
     </div>
     <div class="modal-body">
       <div class="modal-section-title">🎨 Apparence</div>
-      <div class="theme-options">
-        <div class="theme-opt" onclick="openModal('modalStyles')" style="margin-bottom:12px; border:1.5px solid var(--gold);">
-          <span class="theme-opt-icon">🎨</span>
-          <div class="theme-opt-info">
-            <div class="theme-opt-name">Thèmes & Style d'interface</div>
-            <div class="theme-opt-desc">6 palettes + look iOS Liquid Glass</div>
+      <div class="ios-list-group">
+        <div class="ios-list-row" onclick="openModal('modalStyles')">
+          <span class="ios-row-icon">🎨</span>
+          <div class="ios-row-info">
+            <div class="ios-row-label">Thèmes & Style d'interface</div>
+            <div class="ios-row-sub">6 palettes + Classique / iOS Liquid Glass</div>
           </div>
-          <span class="theme-opt-check" style="opacity:1">›</span>
+          <span class="ios-chevron">›</span>
         </div>
-        <div class="theme-opt" id="opt-light" onclick="setTheme('light')">
-          <span class="theme-opt-icon">☀️</span>
-          <div class="theme-opt-info">
-            <div class="theme-opt-name">Clair</div>
-            <div class="theme-opt-desc">Fond crème, tons dorés</div>
-          </div>
-          <span class="theme-opt-check">✓</span>
-        </div>
-        <div class="theme-opt" id="opt-dark" onclick="setTheme('dark')">
-          <span class="theme-opt-icon">🌙</span>
-          <div class="theme-opt-info">
-            <div class="theme-opt-name">Sombre</div>
-            <div class="theme-opt-desc">Fond brun foncé, reposant pour les yeux</div>
-          </div>
-          <span class="theme-opt-check">✓</span>
-        </div>
-        <div class="theme-opt" id="opt-auto" onclick="setTheme('auto')">
-          <span class="theme-opt-icon">⚙️</span>
-          <div class="theme-opt-info">
-            <div class="theme-opt-name">Automatique</div>
-            <div class="theme-opt-desc">Suit le réglage du téléphone</div>
-          </div>
-          <span class="theme-opt-check">✓</span>
-        </div>
-      </div>
-
-      <div class="modal-section-title">📳 Vibration</div>
+      </div>      <div class="modal-section-title">📳 Vibration</div>
       <div class="vibe-group">
         <div class="vibe-group-label">À chaque tap (compteur)</div>
         <div class="vibe-chips" id="vibeTapChips">
@@ -2123,131 +2121,206 @@ html[data-ui="ios"].nav-hidden .bottom-nav{
 </div>
 <!-- MODAL PARTAGE -->
 <div class="modal-overlay" id="modalShare" onclick="closeOnOverlay(event,'modalShare')">
-  <div class="modal">
+  <div class="modal ios-styles-modal">
     <div class="modal-handle"></div>
-    <div class="modal-title">
-      شارك التطبيق
-      <button class="modal-close" onclick="closeModal('modalShare')" aria-label="Fermer">✕</button>
-      <small>Partager l'application avec vos proches</small>
+    <div class="ios-sheet-topbar">
+      <span></span>
+      <div class="ios-sheet-title">Partager</div>
+      <button class="ios-ok-btn" onclick="closeModal('modalShare')">OK</button>
     </div>
-    <div class="modal-body">
-      <div class="share-url-box" id="shareUrlBox">invocation-du-matin-et-du-soir.netlify.app</div>
-      <div class="share-btns">
-        <button class="sbtn sbtn-primary" onclick="shareApp()">
-          <span>📤</span><span>Partager le lien</span>
-        </button>
-        <button class="sbtn sbtn-secondary" onclick="copyLink()">
-          <span>📋</span><span>Copier le lien</span>
-        </button>
-        <button class="sbtn sbtn-secondary" onclick="downloadGuide()">
-          <span>📄</span><span>Envoyer le guide d'installation</span>
-        </button>
-      </div>
-      <div style="margin-top:20px;padding:16px;background:var(--bg3);border-radius:var(--r-md);border:1px solid var(--border)">
-        <div style="font-family:var(--ui-font);font-weight:700;font-size:.9rem;color:var(--ink);margin-bottom:12px;text-align:center">
-          ⭐ Votre avis nous intéresse !
-        </div>
-        <div style="font-family:Georgia,serif;font-size:.78rem;color:var(--ink2);line-height:1.6;margin-bottom:14px;text-align:center">
-          Une remarque, un bug, une suggestion ou juste un remerciement ? Écrivez-nous directement.
-        </div>
-        <div class="share-btns" style="margin-bottom:0">
-          <button class="sbtn sbtn-secondary" onclick="sendFeedbackEmail()">
-            <span>📧</span><span>Envoyer un avis par email</span>
-          </button>
-          <button class="sbtn sbtn-secondary" onclick="sendFeedbackWhatsApp()">
-            <span>💬</span><span>Envoyer un avis par WhatsApp</span>
-          </button>
+    <div class="modal-body ios-styles-body">
+      <h2 class="ios-large-title">Partager l'application</h2>
+      <div class="ios-footnote" style="margin-top:-10px">Envoyez l'application à vos proches ou copiez le lien de la dernière version.</div>
+      <div class="ios-section-label">LIEN DE L'APPLICATION</div>
+      <div class="ios-list-group">
+        <div class="ios-list-row" style="cursor:default; flex-direction:column; align-items:stretch; gap:10px;">
+          <div class="ios-link-box" id="shareUrlBox">https://github.com/mouhamed229-glitch/adhkar-app/releases/latest</div>
+          <div style="display:flex; gap:8px;">
+            <button class="sbtn sbtn-primary" style="flex:1" onclick="shareApp()">📤 Partager le lien</button>
+            <button class="sbtn sbtn-secondary" style="flex:1" id="copyLinkBtn" onclick="copyLink(this)">📋 Copier le lien</button>
+          </div>
         </div>
       </div>
-      <div class="install-steps" id="installStepsBlock" style="margin-top:16px">
-        <h4>Comment installer l'application :</h4>
-        <div class="install-step">
-          <span class="step-icon">📱</span>
-          <span><strong>Android</strong> — Chrome → menu ⋮ → <em>Ajouter à l'écran d'accueil</em></span>
+      <div class="ios-section-label">GUIDE D'INSTALLATION</div>
+      <div class="ios-list-group" id="installStepsBlock">
+        <div class="ios-list-row" style="cursor:default">
+          <span class="ios-row-icon">📱</span>
+          <div class="ios-row-info">
+            <div class="ios-row-label">Android</div>
+            <div class="ios-row-sub">Chrome → menu ⋮ → Ajouter à l'écran d'accueil</div>
+          </div>
         </div>
-        <div class="install-step">
-          <span class="step-icon">🍎</span>
-          <span><strong>iPhone</strong> — Safari → bouton Partager ↑ → <em>Sur l'écran d'accueil</em></span>
+        <div class="ios-list-row" style="cursor:default">
+          <span class="ios-row-icon">🍎</span>
+          <div class="ios-row-info">
+            <div class="ios-row-label">iPhone / iPad</div>
+            <div class="ios-row-sub">Safari → Partager ↑ → Sur l'écran d'accueil</div>
+          </div>
         </div>
-        <div class="install-step">
-          <span class="step-icon">✅</span>
-          <span>Une fois installée, l'app fonctionne <strong>sans connexion</strong></span>
+        <div class="ios-list-row" style="cursor:default">
+          <span class="ios-row-icon">✅</span>
+          <div class="ios-row-info">
+            <div class="ios-row-label">Hors connexion</div>
+            <div class="ios-row-sub">Une fois installée, l'app fonctionne sans internet</div>
+          </div>
         </div>
       </div>
+      <div class="ios-list-group" style="margin-top:10px">
+        <div class="ios-list-row" onclick="downloadGuide()">
+          <span class="ios-row-icon">📄</span>
+          <span class="ios-row-label">Envoyer le guide d'installation</span>
+          <span class="ios-chevron">›</span>
+        </div>
+      </div>
+      <div class="ios-section-label">VOTRE AVIS</div>
+      <div class="ios-list-group">
+        <div class="ios-list-row" onclick="sendFeedbackEmail()">
+          <span class="ios-row-icon">📧</span>
+          <span class="ios-row-label">Envoyer un avis par email</span>
+          <span class="ios-chevron">›</span>
+        </div>
+        <div class="ios-list-row" onclick="sendFeedbackWhatsApp()">
+          <span class="ios-row-icon">💬</span>
+          <span class="ios-row-label">Envoyer un avis par WhatsApp</span>
+          <span class="ios-chevron">›</span>
+        </div>
+      </div>
+      <div class="ios-footnote">Une remarque, un bug, une suggestion ou un remerciement ? Écrivez-nous directement.</div>
     </div>
-    <div style="height:20px"></div>
+    <div style="height:12px"></div>
   </div>
 </div>
 
 <!-- MODAL AIDE -->
 <div class="modal-overlay" id="modalAide" onclick="closeOnOverlay(event,'modalAide')">
-  <div class="modal">
+  <div class="modal ios-styles-modal">
     <div class="modal-handle"></div>
-    <div class="modal-title">
-      Comment utiliser l'application ?
-      <button class="modal-close" onclick="closeModal('modalAide')" aria-label="Fermer">✕</button>
-      <small>Un guide simple, étape par étape</small>
+    <div class="ios-sheet-topbar">
+      <span></span>
+      <div class="ios-sheet-title">Aide</div>
+      <button class="ios-ok-btn" onclick="closeModal('modalAide')">OK</button>
     </div>
-    <div class="modal-body">
-
-      <div class="aide-block">
-        <div class="aide-h"><span class="aide-num">1</span>Choisir Matin ou Soir</div>
-        <div class="aide-p">En bas de l'écran, appuyez sur <strong>🌅 Matin</strong> le matin, ou sur <strong>🌙 Soir</strong> le soir. La liste des invocations change automatiquement.</div>
-      </div>
-
-      <div class="aide-block">
-        <div class="aide-h"><span class="aide-num">2</span>Lire une carte</div>
-        <div class="aide-p">Chaque invocation est écrite dans une carte : le <strong>grand texte en arabe</strong> en haut, puis juste en dessous sa <strong>traduction en français</strong>, et enfin son <strong>mérite</strong> (pourquoi la dire).</div>
-      </div>
-
-      <div class="aide-block">
-        <div class="aide-h"><span class="aide-num">3</span>Compter les répétitions</div>
-        <div class="aide-p">Le badge (ex : <strong>1 ➜ /3</strong>) indique <strong>où vous en êtes</strong>. <strong>Appuyez n'importe où sur la carte</strong> après chaque répétition. Une vibration légère marque chaque appui. Quand l'invocation est terminée, une <strong>vibration longue + double bip</strong> annonce la fin, et le badge devient <strong>✓</strong>.</div>
-      </div>
-
-      <div class="aide-block">
-        <div class="aide-h"><span class="aide-num">4</span>Appui accidentel ?</div>
-        <div class="aide-p">Après avoir terminé une invocation, si vous appuyez par erreur, le compteur <strong>ne se remet pas à zéro immédiatement</strong> : un délai de <strong>12 secondes</strong> protège contre les resets accidentels. Après ce délai, un nouvel appui recommence le comptage.</div>
-      </div>
-
-      <div class="aide-block">
-        <div class="aide-h"><span class="aide-num">5</span>Écouter une invocation 🔊</div>
-        <div class="aide-p">En bas de chaque carte, le bouton <strong>🔊 Écouter</strong> joue la récitation enregistrée <strong>le nombre de fois exact prévu</strong> pour cette invocation (ex : 3 fois automatiquement pour une invocation × 3). Appuyez à nouveau pour arrêter.</div>
-      </div>
-
-      <div class="aide-block">
-        <div class="aide-h"><span class="aide-num">6</span>Tout écouter d'un coup</div>
-        <div class="aide-p">Le bouton <strong>🔊 Écouter tout</strong> lit toutes les invocations l'une après l'autre, <strong>en respectant les répétitions de chacune</strong>, jusqu'à la fin. Idéal les mains libres.</div>
-      </div>
-
-      <div class="aide-block">
-        <div class="aide-h"><span class="aide-num">7</span>Rappels quotidiens 🔔</div>
-        <div class="aide-p">Appuyez sur la <strong>cloche 🔔</strong> en haut à gauche pour activer les <strong>rappels quotidiens</strong>. Vous pouvez choisir l'heure du matin et l'heure du soir. Une notification apparaîtra à chaque heure choisie — et <strong>un appui dessus ouvrira directement le bon mode</strong> (matin ou soir).</div>
-      </div>
-      <div class="aide-block">
-        <div class="aide-h"><span class="aide-num">8</span>Réglages ⚙️</div>
-        <div class="aide-p">Appuyez sur <strong>⚙️ Réglages</strong> pour personnaliser : <strong>thème</strong> (clair / sombre / auto), <strong>force des vibrations</strong>, <strong>vitesse de lecture audio</strong> (× 0.75 à × 2) — votre choix reste mémorisé même après avoir fermé l'app.</div>
-      </div>
-      <div class="aide-block">
-        <div class="aide-h"><span class="aide-num">9</span>Partager 📤</div>
-        <div class="aide-p">Appuyez sur <strong>📤 Partager</strong> pour envoyer l'application à vos proches : la fonction utilise le <strong>menu de partage Android</strong> (WhatsApp, Gmail, Telegram…). Vous pouvez aussi <strong>envoyer le guide d'installation</strong> ou <strong>laisser un avis</strong>.</div>
-      </div>
-      <div class="aide-block">
-        <div class="aide-h"><span class="aide-num">10</span>Fonctionne hors connexion</div>
-        <div class="aide-p">Une fois installée, l'application fonctionne <strong>sans internet</strong> : les textes, les traductions et tous les audios sont <strong>embarqués dans l'application</strong>.</div>
-      </div>
-
-      <div class="about-dev">
-        <div class="about-dev-title">Une question, une suggestion ?</div>
-        <div class="about-dev-name">Application développée par Bouraïma Mouhamed H.A.I.</div>
-        <div class="share-btns" style="margin-top:12px">
-          <a class="sbtn sbtn-primary" href="https://wa.me/2290156382714" target="_blank" rel="noopener">💬 Écrire sur WhatsApp</a>
-          <a class="sbtn sbtn-secondary" href="mailto:mouhamedbouraima122@gmail.com">✉️ Envoyer un email</a>
+    <div class="modal-body ios-styles-body">
+      <h2 class="ios-large-title">Comment utiliser l'application ?</h2>
+      <div class="ios-footnote" style="margin-top:-10px">Un guide simple, étape par étape — mis à jour avec les nouvelles fonctionnalités.</div>
+      <div class="ios-section-label">DÉMARRAGE</div>
+      <div class="ios-list-group">
+        <div class="ios-help-item">
+          <span class="ios-row-icon">🌅</span>
+          <div class="ios-row-info">
+            <div class="ios-help-title">Choisir Matin ou Soir</div>
+            <div class="ios-help-desc">En haut (segmented control) ou en bas selon le style : appuyez sur Matin ou Soir. La liste des invocations change automatiquement.</div>
+          </div>
+        </div>
+        <div class="ios-help-item">
+          <span class="ios-row-icon">📖</span>
+          <div class="ios-row-info">
+            <div class="ios-help-title">Lire une carte</div>
+            <div class="ios-help-desc">Chaque invocation affiche le grand texte arabe, sa traduction française et son mérite.</div>
+          </div>
+        </div>
+        <div class="ios-help-item">
+          <span class="ios-row-icon">👆</span>
+          <div class="ios-row-info">
+            <div class="ios-help-title">Compter les répétitions</div>
+            <div class="ios-help-desc">Appuyez n'importe où sur la carte après chaque répétition. Une vibration légère marque chaque appui. À la fin : vibration longue + double bip et le badge devient ✓.</div>
+          </div>
+        </div>
+        <div class="ios-help-item">
+          <span class="ios-row-icon">🛡️</span>
+          <div class="ios-row-info">
+            <div class="ios-help-title">Appui accidentel ?</div>
+            <div class="ios-help-desc">Après la fin d'une invocation, un délai de 12 secondes protège contre un reset accidentel. Passé ce délai, un nouvel appui recommence le comptage.</div>
+          </div>
+        </div>
+        <div class="ios-help-item">
+          <span class="ios-row-icon">🔊</span>
+          <div class="ios-row-info">
+            <div class="ios-help-title">Écouter une invocation / Tout écouter</div>
+            <div class="ios-help-desc">« Écouter » lit la récitation le nombre exact de fois prévu. « Écouter tout » lit toutes les invocations du bloc actif dans l'ordre.</div>
+          </div>
         </div>
       </div>
-
+      <div class="ios-section-label">NOUVEAUTÉS</div>
+      <div class="ios-list-group">
+        <div class="ios-help-item">
+          <span class="ios-row-icon">⛶</span>
+          <div class="ios-row-info">
+            <div class="ios-help-title">Mode Focus</div>
+            <div class="ios-help-desc">Maintenez le doigt appuyé sur une carte (~0,6 s) ou appuyez sur ⛶. Pour quitter : ✕ ou bouton Retour Android. Vous revenez exactement à la même carte et à la même position.</div>
+          </div>
+        </div>
+        <div class="ios-help-item">
+          <span class="ios-row-icon">🔥</span>
+          <div class="ios-row-info">
+            <div class="ios-help-title">Streak (jours consécutifs)</div>
+            <div class="ios-help-desc">Terminez toutes les invocations du matin ou du soir : un badge 🔥 apparaît en haut avec le nombre de jours consécutifs. Une seule fois par jour ; se réinitialise si un jour est manqué.</div>
+          </div>
+        </div>
+        <div class="ios-help-item">
+          <span class="ios-row-icon">🎨</span>
+          <div class="ios-row-info">
+            <div class="ios-help-title">Thèmes & Style d'interface</div>
+            <div class="ios-help-desc">Dans Réglages → Thèmes & Style d'interface : 6 palettes (Ivoire, Noir & or, Bleu nuit, Émeraude, Porcelaine, Sauge), style Classique ou iOS Liquid Glass, et Thème selon l'heure (jour/nuit).</div>
+          </div>
+        </div>
+      </div>
+      <div class="ios-section-label">RAPPELS & RÉGLAGES</div>
+      <div class="ios-list-group">
+        <div class="ios-help-item">
+          <span class="ios-row-icon">🔔</span>
+          <div class="ios-row-info">
+            <div class="ios-help-title">Rappels quotidiens</div>
+            <div class="ios-help-desc">Appuyez sur la cloche en haut à gauche pour activer les rappels et choisir les heures matin/soir. Un appui sur la notification ouvre directement le bon mode.</div>
+          </div>
+        </div>
+        <div class="ios-help-item">
+          <span class="ios-row-icon">⚙️</span>
+          <div class="ios-row-info">
+            <div class="ios-help-title">Réglages</div>
+            <div class="ios-help-desc">Personnalisez la vitesse de lecture audio (× 0,75 à × 2), les vibrations (tap et fin), le comptage, la voix de secours et l'apparence.</div>
+          </div>
+        </div>
+      </div>
+      <div class="ios-section-label">PARTAGE & HORS-LIGNE</div>
+      <div class="ios-list-group">
+        <div class="ios-help-item">
+          <span class="ios-row-icon">📤</span>
+          <div class="ios-row-info">
+            <div class="ios-help-title">Partager 📤</div>
+            <div class="ios-help-desc">Partagez l'application via le menu Android, copiez le lien de la dernière version, envoyez le guide d'installation ou laissez un avis.</div>
+          </div>
+        </div>
+        <div class="ios-help-item">
+          <span class="ios-row-icon">✅</span>
+          <div class="ios-row-info">
+            <div class="ios-help-title">Fonctionne hors connexion</div>
+            <div class="ios-help-desc">Une fois installée, l'application fonctionne sans internet : textes, traductions et audios sont embarqués.</div>
+          </div>
+        </div>
+      </div>
+      <div class="ios-section-label">À PROPOS</div>
+      <div class="ios-list-group">
+        <div class="ios-help-item">
+          <span class="ios-row-icon">👤</span>
+          <div class="ios-row-info">
+            <div class="ios-help-title">Développement</div>
+            <div class="ios-help-desc">Application développée par Bouraïma Mouhamed H.A.I.</div>
+          </div>
+        </div>
+        <div class="ios-list-row" onclick="window.open('https://wa.me/2290156382714','_blank')">
+          <span class="ios-row-icon">💬</span>
+          <span class="ios-row-label">Écrire sur WhatsApp</span>
+          <span class="ios-chevron">›</span>
+        </div>
+        <div class="ios-list-row" onclick="window.location.href='mailto:mouhamedbouraima122@gmail.com'">
+          <span class="ios-row-icon">✉️</span>
+          <span class="ios-row-label">Envoyer un email</span>
+          <span class="ios-chevron">›</span>
+        </div>
+      </div>
     </div>
-    <div style="height:20px"></div>
+    <div style="height:12px"></div>
   </div>
 </div>
 
@@ -2370,10 +2443,13 @@ function applyTheme(t) {
   let actual = t;
   if (t === 'auto') actual = matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light';
   document.documentElement.setAttribute('data-theme', actual);
-  document.getElementById('themeNavIcon').textContent = themeIcons[t];
-  document.getElementById('themeColorMeta').content = actual === 'dark' ? '#0D0904' : '#9C7326';
+  const iconEl = document.getElementById('themeNavIcon');
+  if (iconEl) iconEl.textContent = themeIcons[t] || '⚙️';
+  const meta = document.getElementById('themeColorMeta');
+  if (meta) meta.content = actual === 'dark' ? '#0D0904' : '#9C7326';
   ['light','dark','auto'].forEach(x => {
-    document.getElementById('opt-'+x).classList.toggle('selected', x === t);
+    const el = document.getElementById('opt-'+x);
+    if (el) el.classList.toggle('selected', x === t);
   });
 }
 function setTheme(t) {
@@ -2383,7 +2459,7 @@ function setTheme(t) {
   setTimeout(() => closeModal('modalTheme'), 300);
 }
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change', () => {
-  if (currentTheme === 'auto') applyTheme('auto');
+  // Géré par le moteur de palettes (data-palette) et le thème selon l'heure
 });
 applyTheme(currentTheme);
 
@@ -3425,14 +3501,10 @@ window.openModal = function(id) {
     setTimeout(showBatteryBanner, 250);
   }
   if (id === 'modalShare') {
-    // Adapter la boîte URL au contexte (native Android = lien APK, sinon site web)
     const box = document.getElementById('shareUrlBox');
     if (box) {
-      box.textContent = isNative
-        ? 'github.com/mouhamed229-glitch/adhkar-app/releases/latest'
-        : 'invocation-du-matin-et-du-soir.netlify.app';
+      box.textContent = isNative ? APK_URL : APP_URL;
     }
-    // Sur l'APK Android, l'app est déjà installée : on cache les instructions d'installation PWA
     const installBlock = document.getElementById('installStepsBlock');
     if (installBlock) {
       installBlock.style.display = isNative ? 'none' : '';
@@ -3594,11 +3666,22 @@ async function shareApp() {
   }
   copyLink();
 }
-function copyLink() {
-  if (navigator.clipboard) {
-    navigator.clipboard.writeText(APP_URL)
-      .then(() => alert('✓ Lien copié !'));
-  } else prompt('Copier ce lien :', APP_URL);
+function copyLink(btn) {
+  const url = isNative ? APK_URL : APP_URL;
+  const done = () => {
+    if (btn) {
+      const original = btn.innerHTML;
+      btn.innerHTML = '✅ Copié !';
+      setTimeout(() => { btn.innerHTML = original; }, 1800);
+    } else {
+      alert('✓ Lien copié !');
+    }
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(done).catch(() => prompt('Copier ce lien :', url));
+  } else {
+    prompt('Copier ce lien :', url);
+  }
 }
 // ── Envoi d'un avis utilisateur (email ou WhatsApp pré-rempli) ─────────────
 const FEEDBACK_EMAIL = 'mouhamedbouraima122@gmail.com';
